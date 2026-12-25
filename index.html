@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#132826">
+  <title>Sarah & a Trilha do Âmbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sarah: A trilha do âmbar">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">SARAH<span class="brand-sub">& A TRILHA DO ÂMBAR</span></span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> UMA AVENTURA PRÉ-HISTÓRICA</div>
+      <button id="soundBtn" class="icon-btn" aria-label="Ativar ou desativar som" title="Som">♫</button>
+    </header>
+
+    <section class="stage-wrap" aria-label="Jogo de plataforma">
+      <canvas id="game" width="960" height="540" aria-label="Sarah corre por um vale pré-histórico. Use as setas e espaço para jogar."></canvas>
+      <div class="hud" id="hud" aria-live="polite">
+        <div class="hud-card rings-card"><span class="ring-icon">◉</span><span class="hud-number" id="rings">00</span><span class="hud-label">ÂMBAR</span></div>
+        <div class="hud-card distance-card"><span class="hud-label">DISTÂNCIA</span><span class="hud-number"><span id="distance">0</span><small> m</small></span></div>
+        <div class="hud-card lives-card"><span class="heart">♥</span><span class="hud-number" id="lives">♥ ♥ ♥</span></div>
+      </div>
+      <div class="stage-chip"><span class="chip-star">✦</span> VALE DAS SAMAMBAIAS <span class="chip-divider">·</span> <span id="timer">00:00</span></div>
+
+      <div class="screen" id="startScreen">
+        <div class="intro-card">
+          <div class="eyebrow"><span>✦</span> CORRA. SALTE. DESCUBRA.</div>
+          <h1>Uma trilha<br><em>cheia de vida.</em></h1>
+          <p>Ajude Sarah a atravessar o vale, juntar âmbar e encontrar o caminho para casa.</p>
+          <button id="playBtn" class="play-btn"><span>JOGAR AGORA</span><span class="play-arrow">→</span></button>
+          <div class="intro-controls"><kbd>←</kbd><kbd>→</kbd><span>mover</span><kbd class="space-key">ESPAÇO</kbd><span>saltar</span></div>
+        </div>
+        <div class="intro-sticker"><span>✿</span><b>VAMOS<br>NESSA!</b></div>
+        <div class="scroll-cue">UM MUNDO ANTIGO ESPERA <span>↓</span></div>
+      </div>
+      <div class="screen hidden" id="endScreen">
+        <div class="end-card">
+          <div class="end-icon" id="endIcon">✦</div>
+          <div class="eyebrow" id="endEyebrow">AVENTURA CONCLUÍDA</div>
+          <h2 id="endTitle">Que jornada!</h2>
+          <p id="endText">Sarah encontrou o caminho através do vale.</p>
+          <div class="end-score"><span>ÂMBAR ENCONTRADO</span><strong id="finalRings">00</strong></div>
+          <button id="againBtn" class="play-btn"><span>JOGAR DE NOVO</span><span class="play-arrow">↻</span></button>
+        </div>
+      </div>
+      <div class="pause-pill hidden" id="pausePill">⏸ PAUSADO <span>pressione P para voltar</span></div>
+    </section>
+
+    <footer class="below-bar">
+      <div class="controls-hint"><span class="key-pair"><kbd>A</kbd><kbd>D</kbd></span> MOVER <span class="hint-sep">/</span> <kbd>ESPAÇO</kbd> SALTAR <span class="hint-sep">/</span> <kbd>↓</kbd> ROLAR</div>
+      <div class="made-note"><span>✧</span> CORAGEM EM CADA PASSO</div>
+    </footer>
+    <div class="touch-controls" id="touchControls" aria-label="Controles de toque">
+      <div class="touch-group"><button data-key="ArrowLeft" aria-label="Esquerda">←</button><button data-key="ArrowRight" aria-label="Direita">→</button></div>
+      <div class="touch-group"><button data-key="ArrowDown" aria-label="Rolar">↓</button><button data-key="Space" class="jump-touch" aria-label="Pular">↑</button></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
